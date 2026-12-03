@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shambulingaiah Bylurmath</title>
 <meta name="description" content="GenAI and Agentic AI Engineer at KPMG with 12 years of experience. Builds AI agents with Gemini Enterprise, Google ADK and Vertex AI.">
-<meta property="og:type" content="profile"><meta property="og:title" content="Shambulingaiah Bylurmath, GenAI and Agentic AI Engineer">
+<meta property="og:url" content="https://bmshambu.github.io/"><meta property="og:image" content="https://bmshambu.github.io/photo.jpg"><meta property="og:image:width" content="400"><meta property="og:image:height" content="400"><meta property="og:type" content="profile"><meta property="og:title" content="Shambulingaiah Bylurmath, GenAI and Agentic AI Engineer">
 <meta property="og:description" content="I build enterprise AI agents on Google Cloud. Travel through my work at KPMG, EY and Bosch.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -40,6 +40,7 @@ dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px;max-width:62ch}
 .skills{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px 28px;margin:0}
 .skills dd{margin:0;max-width:none}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.photo{display:block;width:clamp(130px,14vw,180px);height:auto;aspect-ratio:1;border-radius:50%;border:5px solid var(--yel);margin-bottom:20px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{background:#0f3d3e;color:#fff;border-radius:12px;padding:22px;display:flex;flex-direction:column}
 .card h3{margin-bottom:10px}
@@ -48,7 +49,7 @@ dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px;max-width:62ch}
 .journey mark{background:none;color:#ffb199;font-weight:600}
 @media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
-@media print{.card{background:#fff;color:#000;border:1px solid #999;break-inside:avoid;padding:8px}.card .tool,.journey mark{color:#000}}
+@media print{.photo{width:90px;border:0;margin-bottom:8px}.card{background:#fff;color:#000;border:1px solid #999;break-inside:avoid;padding:8px}.card .tool,.journey mark{color:#000}}
 .journey{position:relative;overflow:clip;padding:72px max(5vw,16px) 110px;transition:none}
 .journey h2{position:relative;text-align:center;margin-bottom:90px}
 .ch{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:150px;align-items:center;margin-bottom:230px}
@@ -68,7 +69,7 @@ dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px;max-width:62ch}
 .mail{color:inherit;overflow-wrap:anywhere}
 </style></head><body>
 <header class="band blue hero"><div class="in"><div>
-<h1>Shambulingaiah Bylurmath</h1><p class="role">GenAI and Agentic AI Engineer at KPMG</p>
+<img class="photo" src="photo.jpg" width="400" height="400" alt="Shambulingaiah Bylurmath"><h1>Shambulingaiah Bylurmath</h1><p class="role">GenAI and Agentic AI Engineer at KPMG</p>
 <p>I build AI agents for businesses. I work on Google Cloud with Gemini Enterprise, Google ADK and Vertex AI Agent Engine. I have 12 years of experience and started as a mechanical engineer.</p>
 <p>Bangalore, India<br><a class="mail" href="mailto:bmshambu134@gmail.com">bmshambu134@gmail.com</a><br><a class="mail" href="tel:+917619529502">+91-7619529502</a></p>
 <div class="row"><a class="btn" id="mailme" href="mailto:bmshambu134@gmail.com" aria-live="polite">Email me</a><a class="btn alt" href="https://www.linkedin.com/in/shambulingaiah-bylurmath-749946134/">LinkedIn</a><a class="btn alt" id="start" href="#ai">See my AI work</a><button class="btn alt" id="print">Save as PDF</button></div></div>
@@ -138,6 +139,7 @@ if(window.gsap&&window.ScrollTrigger){
    .to(s1,{k:1,duration:1.6},4.2).call(say('2022: chatbots'),[],5).to(s1,{k:0,duration:1.6},7.2).call(say('Now: AI agents'),[],8)
    .to(s1,{k:2,duration:2},14);
   SplitText.create('h1',{type:'words,chars',autoSplit:true,onSplit:t=>gsap.from(t.chars,{y:-26,rotation:()=>gsap.utils.random(-8,8),stagger:.03,duration:.9,ease:'bounce.out'})});
+  gsap.from('.photo',{scale:.6,rotation:-12,duration:1,ease:'back.out(1.8)'});
   // Traveller: bearing, then chat bubble, then robot
   trav.innerHTML='<g class="f"><circle r="30" fill="#12292b" stroke="#fff" stroke-width="4"/>'+Array.from({length:7},(_,i)=>{const a=i/7*6.283;return`<circle cx="${20*Math.cos(a)}" cy="${20*Math.sin(a)}" r="6.5" fill="${i?'#fff':'#ff8a66'}"/>`}).join('')+'<circle r="9" fill="none" stroke="#fff" stroke-width="3"/></g><g class="f"><path d="M-32-28H32V16H2L-12 32V16H-32Z" fill="#fff" stroke="#12292b" stroke-width="4" stroke-linejoin="round"/><circle cx="-16" cy="-6" r="5" fill="#0f3d3e"/><circle cy="-6" r="5" fill="#0f3d3e"/><circle cx="16" cy="-6" r="5" fill="#0f3d3e"/></g><g class="f"><path d="M0-28V-40" stroke="#fff" stroke-width="4"/><circle cy="-42" r="5" fill="#ffc15e"/><rect x="-32" y="-28" width="64" height="56" rx="16" fill="#ff8a66" stroke="#12292b" stroke-width="4"/><circle cx="-12" cy="-4" r="6" fill="#12292b"/><circle cx="12" cy="-4" r="6" fill="#12292b"/><path d="M-12 12Q0 20 12 12" fill="none" stroke="#12292b" stroke-width="4" stroke-linecap="round"/></g>';
   const F=[...trav.children];gsap.set(F[1],{scale:0});gsap.set(F[2],{scale:0});F.forEach(f=>gsap.set(f,{svgOrigin:'0 0'}));
