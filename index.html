@@ -1,581 +1,161 @@
-<title>RFP GraphRAG — Cosmos Storage Migration (Option A)</title>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shambulingaiah Bylurmath</title>
+<meta name="description" content="GenAI and Agentic AI Engineer at KPMG with 12 years of experience. Builds AI agents with Gemini Enterprise, Google ADK and Vertex AI.">
+<meta property="og:type" content="profile"><meta property="og:title" content="Shambulingaiah Bylurmath, GenAI and Agentic AI Engineer">
+<meta property="og:description" content="I build enterprise AI agents on Google Cloud. Travel through my work at KPMG, EY and Bosch.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --paper: #F6F8F9;
-    --card: #FFFFFF;
-    --ink: #182530;
-    --ink-soft: #46586622;
-    --muted: #5A6B77;
-    --line: #D8E0E4;
-    --accent: #0E8FA3;
-    --accent-soft: #0E8FA314;
-    --keep: #3E8E5A;
-    --keep-soft: #3E8E5A16;
-    --risk: #B97A24;
-    --risk-soft: #B97A2416;
-    --drop: #B0523C;
-    --drop-soft: #B0523C14;
-    --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
-    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #0E161D;
-      --card: #15202A;
-      --ink: #E4ECF1;
-      --ink-soft: #9FB4C122;
-      --muted: #8FA3B0;
-      --line: #263542;
-      --accent: #35B3C7;
-      --accent-soft: #35B3C71A;
-      --keep: #5FB784;
-      --keep-soft: #5FB7841A;
-      --risk: #D99A47;
-      --risk-soft: #D99A471A;
-      --drop: #CE7961;
-      --drop-soft: #CE79611A;
-    }
-  }
-  :root[data-theme="dark"] {
-    --paper: #0E161D; --card: #15202A; --ink: #E4ECF1; --ink-soft: #9FB4C122;
-    --muted: #8FA3B0; --line: #263542; --accent: #35B3C7; --accent-soft: #35B3C71A;
-    --keep: #5FB784; --keep-soft: #5FB7841A; --risk: #D99A47; --risk-soft: #D99A471A;
-    --drop: #CE7961; --drop-soft: #CE79611A;
-  }
-  :root[data-theme="light"] {
-    --paper: #F6F8F9; --card: #FFFFFF; --ink: #182530; --ink-soft: #46586622;
-    --muted: #5A6B77; --line: #D8E0E4; --accent: #0E8FA3; --accent-soft: #0E8FA314;
-    --keep: #3E8E5A; --keep-soft: #3E8E5A16; --risk: #B97A24; --risk-soft: #B97A2416;
-    --drop: #B0523C; --drop-soft: #B0523C14;
-  }
+/* VOICE everyday
+   IDEA an engineer's blueprint: a ball bearing rearranges into an AI agent network
+   PICTURE eight bearing balls that become linked agents
+   COLOUR deep teal, peach, coral accent
+   TYPE Barlow Condensed + Barlow
+   LAYOUT laptop: name beside drawing; phone: name, then drawing */
+:root{color-scheme:light;--blue:#0f3d3e;--ink:#12292b;--yel:#ff8a66;--pale:#fdf0e8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,6.4vw,80px);letter-spacing:-.01em}
+h2{font-size:clamp(34px,4vw,48px);margin-bottom:24px}
+h3{font-size:28px}
+p{margin:0 0 16px;max-width:62ch}
+ul{margin:0 0 16px;padding-left:20px}li{margin-bottom:8px;max-width:62ch}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.blue{background-color:var(--blue);color:#fff;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:32px 32px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.role{font-size:22px;font-weight:600;margin:14px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font-size:20px;font-weight:700;min-height:48px;padding:13px 22px;border:2px solid var(--yel);border-radius:4px;background:var(--yel);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border-color:#fff}
+.btn:hover{background:#fff;color:var(--ink);border-color:#fff}
+:focus-visible{outline:3px solid #c2410c;outline-offset:3px}
+.draw{display:block;width:100%;max-height:520px}
+.cap{text-align:center;font-weight:600;margin:0 auto}
+.meta{font-weight:600;margin:4px 0 14px}
+dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px;max-width:62ch}
+.pale{background:var(--pale)}
+.skills{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px 28px;margin:0}
+.skills dd{margin:0;max-width:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.journey{position:relative;overflow:clip;padding:72px max(5vw,16px) 110px;transition:none}
+.journey h2{position:relative;text-align:center;margin-bottom:90px}
+.ch{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:150px;align-items:center;margin-bottom:230px}
+.ch:last-child{margin-bottom:40px}
+.ch:nth-of-type(even) .tx{order:2}
+.scene{width:100%;display:block;overflow:visible}
+.yr{font:700 clamp(72px,9vw,120px)/.9 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--yel);margin:0 0 10px}
+#trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#trail path.base,#trail path.done{fill:none;stroke-width:8;stroke-linecap:round}
+.base{stroke:#ffffff40;stroke-dasharray:2 18}.done{stroke:var(--yel)}
+#hud{position:fixed;top:16px;right:16px;z-index:5;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 18px;display:flex;gap:10px;align-items:center;visibility:hidden;font-weight:600;font-size:15px}
+#hud b{font:700 22px "Barlow Condensed",sans-serif}
+@media(max-width:860px){.ch{grid-template-columns:minmax(0,1fr);gap:24px;padding-left:46px;margin-bottom:150px}.ch:nth-of-type(even) .tx{order:0}.journey h2{text-align:left;padding-left:46px;margin-bottom:60px}}
+@media print{.scene,#trail,#hud{display:none!important}.journey{background:#fff!important;color:#000;padding:10px 0}.journey h2{text-align:left;margin:0 0 8px}.ch{display:block;margin-bottom:12px}.yr{display:none}}
+@media(max-width:760px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.hero .draw{max-height:320px}.skills{grid-template-columns:minmax(0,1fr);gap:2px}.skills dd{margin-bottom:14px}}
+@media print{body{font-size:11pt}.draw,.cap,.row{display:none}.blue{background:#fff;color:#000}.band{padding:10px 0}.hero .in{display:block}h1{font-size:30pt}h2{font-size:18pt;margin-bottom:8px}h3{font-size:14pt}.blue a.mail{color:#000}}
+.mail{color:inherit;overflow-wrap:anywhere}
+</style></head><body>
+<header class="band blue hero"><div class="in"><div>
+<h1>Shambulingaiah Bylurmath</h1><p class="role">GenAI and Agentic AI Engineer at KPMG</p>
+<p>I build AI agents for businesses. I work on Google Cloud with Gemini Enterprise, Google ADK and Vertex AI Agent Engine. I have 12 years of experience and started as a mechanical engineer.</p>
+<p>Bangalore, India<br><a class="mail" href="tel:+917619529502">+91-7619529502</a></p>
+<div class="row"><a class="btn" href="mailto:bmshambu134@gmail.com">Email me</a><a class="btn alt" href="https://www.linkedin.com/in/shambulingaiah-bylurmath-749946134/">LinkedIn</a><a class="btn alt" id="start" href="#work">Start the journey</a><button class="btn alt" id="print">Save as PDF</button></div></div>
+<div><svg class="draw" id="d1" viewBox="0 0 400 400" role="img" aria-label="A ball bearing that turns into a network of AI agents"></svg><p class="cap" id="cap">From machine parts to AI agents</p></div></div></header>
 
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 15.5px;
-    line-height: 1.6;
-  }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 48px 28px 80px; }
+<section class="journey blue" id="work"><svg id="trail" aria-hidden="true"><path class="base"/><path class="done"/><g id="trav"></g></svg><div id="hud" aria-hidden="true"><b>2010</b><span>Engineering college</span></div><div class="in"><h2>My journey so far</h2><article class="ch" data-y="2010" data-n="Engineering college"><div class="tx"><p class="yr">2010</p><h3>Learning how machines work</h3><p class="meta">M.S. Ramaiah Institute of Technology, Bangalore, 2010 to 2014</p><p>B.E. Mechanical Engineering.</p></div><svg class="scene" id="s0" viewBox="0 0 460 360" role="img" aria-label="Turning gears"><g class="gear"><path d="M254.0 200.0L253.1 213.6L230.4 221.5L226.9 231.8L240.1 252.0L232.5 263.3L208.8 258.8L200.6 266.0L202.0 290.1L189.8 296.1L171.5 280.4L160.9 282.5L150.0 304.0L136.4 303.1L128.5 280.4L118.2 276.9L98.0 290.1L86.7 282.5L91.2 258.8L84.0 250.6L59.9 252.0L53.9 239.8L69.6 221.5L67.5 210.9L46.0 200.0L46.9 186.4L69.6 178.5L73.1 168.2L59.9 148.0L67.5 136.7L91.2 141.2L99.4 134.0L98.0 109.9L110.2 103.9L128.5 119.6L139.1 117.5L150.0 96.0L163.6 96.9L171.5 119.6L181.8 123.1L202.0 109.9L213.3 117.5L208.8 141.2L216.0 149.4L240.1 148.0L246.1 160.2L230.4 178.5L232.5 189.1Z" fill="#ff8a66" stroke="#12292b" stroke-width="4" stroke-linejoin="round"/><circle cx="150" cy="200" r="33.28" fill="#12292b"/></g><g class="gear"><path d="M386.0 152.0L384.7 165.3L368.3 172.8L363.2 182.2L366.1 200.1L355.8 208.5L338.8 202.3L328.6 205.4L318.0 220.0L304.7 218.7L297.2 202.3L287.8 197.2L269.9 200.1L261.5 189.8L267.7 172.8L264.6 162.6L250.0 152.0L251.3 138.7L267.7 131.2L272.8 121.8L269.9 103.9L280.2 95.5L297.2 101.7L307.4 98.6L318.0 84.0L331.3 85.3L338.8 101.7L348.2 106.8L366.1 103.9L374.5 114.2L368.3 131.2L371.4 141.4Z" fill="#fff" stroke="#12292b" stroke-width="4" stroke-linejoin="round"/><circle cx="318" cy="152" r="21.76" fill="#12292b"/></g><g class="gear"><path d="M389.0 273.0L387.2 286.5L373.0 293.8L366.4 302.4L363.0 318.0L350.5 323.2L337.0 314.6L326.2 313.2L311.0 318.0L300.2 309.8L301.0 293.8L296.8 283.8L285.0 273.0L286.8 259.5L301.0 252.2L307.6 243.6L311.0 228.0L323.5 222.8L337.0 231.4L347.8 232.8L363.0 228.0L373.8 236.2L373.0 252.2L377.2 262.2Z" fill="#9fd8c8" stroke="#12292b" stroke-width="4" stroke-linejoin="round"/><circle cx="337" cy="273" r="16.64" fill="#12292b"/></g></svg></article><article class="ch" data-y="2014" data-n="Bosch"><div class="tx"><p class="yr">2014</p><h3>Robert Bosch Engineering and Business Limited</h3><p class="meta">Senior Data Scientist and FEA Simulation Engineer, October 2014 to September 2022</p><ul><li>Worked on predictive maintenance for the car industry.</li></ul><dl><dt>Bearing damage detection</dt><dd>Used vibration signals to tell healthy bearings from damaged ones, and to find which ring was damaged. Combining several models (ensemble methods) gave up to 80% accuracy.</dd></dl></div><svg class="scene" id="s1" viewBox="0 0 460 360" role="img" aria-label="A turning ball bearing and its vibration signal"><g fill="none" stroke="#fff" stroke-width="5"><circle cx="230" cy="140" r="130"/><circle cx="230" cy="140" r="118"/><circle cx="230" cy="140" r="66"/><circle cx="230" cy="140" r="44"/></g><g class="spin"><circle cx="322.0" cy="140.0" r="25" fill="#ff8a66" stroke="#12292b" stroke-width="3"/><circle cx="295.1" cy="205.1" r="25" fill="#fff" stroke="#12292b" stroke-width="3"/><circle cx="230.0" cy="232.0" r="25" fill="#fff" stroke="#12292b" stroke-width="3"/><circle cx="164.9" cy="205.1" r="25" fill="#fff" stroke="#12292b" stroke-width="3"/><circle cx="138.0" cy="140.0" r="25" fill="#fff" stroke="#12292b" stroke-width="3"/><circle cx="164.9" cy="74.9" r="25" fill="#fff" stroke="#12292b" stroke-width="3"/><circle cx="230.0" cy="48.0" r="25" fill="#fff" stroke="#12292b" stroke-width="3"/><circle cx="295.1" cy="74.9" r="25" fill="#fff" stroke="#12292b" stroke-width="3"/></g><path class="wave" d="M10 320L18 306L26 342L34 292L42 351L50 288L58 350L66 295L74 339L82 310L90 330L98 302L106 345L114 290L122 352L130 289L138 348L146 298L154 335L162 314L170 334L178 298L186 348L194 289L202 352L210 290L218 345L226 301L234 331L242 310L250 338L258 295L266 350L274 288L282 351L290 292L298 342L306 305L314 327L322 306L330 341L338 293L346 351L354 288L362 350L370 294L378 339L386 309L394 329L402 302L410 345L418 291L426 352L434 289L442 348L450 297" fill="none" stroke="#ff8a66" stroke-width="4" stroke-linejoin="round"/></svg></article><article class="ch" data-y="2014" data-n="With Bosch" data-t="Germany"><div class="tx"><p class="yr">Germany</p><h3>Six months in Tamm</h3><p class="meta">With Bosch</p><p>Supported sound testing of BMW hybrid vehicles.</p></div><svg class="scene" id="s2" viewBox="0 0 460 360" role="img" aria-label="A car driving past hills while its sound is measured"><defs><clipPath id="cp"><rect x="10" y="30" width="440" height="300" rx="16"/></clipPath></defs><g clip-path="url(#cp)"><rect x="10" y="30" width="440" height="300" fill="#ffe3d3"/><circle cx="370" cy="95" r="34" fill="#ff8a66"/><g class="hills"><path d="M-440 250Q-330 110-220 250T0 250Q110 110 220 250T440 250Q550 110 660 250T880 250V330H-440Z" fill="#3fa37c"/></g><rect x="10" y="250" width="440" height="80" fill="#3b3f46"/><path class="road" d="M-80 292H560" stroke="#fff" stroke-width="6" stroke-dasharray="40 40"/><g class="carb"><path d="M110 250Q112 208 150 206L190 164H280L326 206Q362 210 362 250Z" fill="#ffc15e" stroke="#12292b" stroke-width="4"/><path d="M204 176H230V206H174ZM242 176H274L304 206H242Z" fill="#fdf0e8"/></g><g class="tyre"><circle cx="168" cy="252" r="26" fill="#12292b"/><path d="M150 252H186M168 234V270" stroke="#fff" stroke-width="5"/></g><g class="tyre"><circle cx="304" cy="252" r="26" fill="#12292b"/><path d="M286 252H322M304 234V270" stroke="#fff" stroke-width="5"/></g><g class="snd" fill="none" stroke="#12292b" stroke-width="5" stroke-linecap="round"><path d="M96 222Q84 234 96 246"/><path d="M78 210Q58 234 78 258"/><path d="M60 198Q32 234 60 270"/></g></g></svg></article><article class="ch" data-y="2022" data-n="EY"><div class="tx"><p class="yr">2022</p><h3>EY Global Delivery Services</h3><p class="meta">Assistant Manager, Bangalore, September 2022 to April 2026</p><ul><li>Led teams and projects in AI, language technology and cloud.</li><li>Built chatbots and virtual assistants for talent and finance teams with Azure OpenAI, ChatGPT and GPT-4.</li></ul><dl><dt>Talent Scout</dt><dd>A hiring proof of concept that reads and scores resumes, runs virtual interviews and gives feedback. Azure OpenAI, Python.</dd><dt>Generative AI in Finance</dt><dd>A proof of concept that reads financial tables and helps create reports. Azure OpenAI, Python, SQL, vector database.</dd><dt>AI Role Benchmarking</dt><dd>Compares people's skills with a role's needs, to guide training, internal moves and hiring. Azure OpenAI, Python.</dd><dt>AI QA Automation Toolkit</dt><dd>Writes test cases and scripts from user stories, and unit tests from code. Gemini 2.0, Python, vector database, Streamlit.</dd></dl></div><svg class="scene" id="s3" viewBox="0 0 460 360" role="img" aria-label="A resume being scanned while chat messages appear"><rect x="20" y="40" width="200" height="280" rx="10" fill="#fff" stroke="#12292b" stroke-width="4"/><circle cx="66" cy="90" r="24" fill="#ff8a66"/><path d="M106 80H196M106 102H170M44 144H196M44 170H180M44 196H196M44 222H150M44 248H196M44 274H170" stroke="#a9c9c3" stroke-width="9" stroke-linecap="round"/><rect class="scan" x="10" y="52" width="220" height="10" rx="5" fill="#ffc15e"/><g class="msg"><path d="M250 50H430V118H292L270 140V118H250Z" fill="#fff" stroke="#12292b" stroke-width="4"/><path d="M272 74H408M272 94H370" stroke="#a9c9c3" stroke-width="8" stroke-linecap="round"/></g><g class="msg"><path d="M260 160H440V228H420V250L398 228H260Z" fill="#ff8a66" stroke="#12292b" stroke-width="4"/><path d="M282 184H418M282 204H380" stroke="#12292b" stroke-width="8" stroke-linecap="round"/></g><g class="msg"><path d="M250 262H400V322H250Z" fill="#fff" stroke="#12292b" stroke-width="4"/><circle cx="292" cy="292" r="9" fill="#0f3d3e"/><circle cx="325" cy="292" r="9" fill="#0f3d3e"/><circle cx="358" cy="292" r="9" fill="#0f3d3e"/></g></svg></article><article class="ch" data-y="2026" data-n="KPMG"><div class="tx"><p class="yr">2026</p><h3>KPMG</h3><p class="meta">GenAI and Agentic AI Engineer, April 2026 to now</p><ul><li>Build AI agents on Gemini Enterprise, using Python and Google ADK.</li><li>Built agent screens with A2UI. People can use forms, tables and side panels without leaving the chat.</li><li>Studied how a third-party AI tool handles templates and documents, then built an AI-driven in-house solution for branded documents.</li><li>Created reusable starter code, so new agents take less time to build.</li><li>Built AI-assisted workflows that analyse large codebases and review their security.</li><li>Work closely with stakeholders to turn client ideas into working proofs of concept.</li></ul></div><svg class="scene" id="s4" viewBox="0 0 460 360" role="img" aria-label="An AI agent connected to data, documents, code, tools, search, chat and forms"><path d="M230 190L230 65" stroke="#fff" stroke-width="4"/><path d="M230 190L365 105" stroke="#fff" stroke-width="4"/><path d="M230 190L395 220" stroke="#fff" stroke-width="4"/><path d="M230 190L300 310" stroke="#fff" stroke-width="4"/><path d="M230 190L150 310" stroke="#fff" stroke-width="4"/><path d="M230 190L65 220" stroke="#fff" stroke-width="4"/><path d="M230 190L95 105" stroke="#fff" stroke-width="4"/><circle class="pulse" data-x="0" data-y="-125" cx="230" cy="190" r="9" fill="#ff8a66"/><circle class="pulse" data-x="135" data-y="-85" cx="230" cy="190" r="9" fill="#ff8a66"/><circle class="pulse" data-x="165" data-y="30" cx="230" cy="190" r="9" fill="#ff8a66"/><circle class="pulse" data-x="70" data-y="120" cx="230" cy="190" r="9" fill="#ff8a66"/><circle class="pulse" data-x="-80" data-y="120" cx="230" cy="190" r="9" fill="#ff8a66"/><circle class="pulse" data-x="-165" data-y="30" cx="230" cy="190" r="9" fill="#ff8a66"/><circle class="pulse" data-x="-135" data-y="-85" cx="230" cy="190" r="9" fill="#ff8a66"/><g class="node"><circle cx="230" cy="65" r="36" fill="#fff" stroke="#12292b" stroke-width="3"/><text x="230" y="71" text-anchor="middle" font-size="17" font-weight="600" font-family="Barlow,Arial" fill="#12292b">Data</text></g><g class="node"><circle cx="365" cy="105" r="36" fill="#fff" stroke="#12292b" stroke-width="3"/><text x="365" y="111" text-anchor="middle" font-size="17" font-weight="600" font-family="Barlow,Arial" fill="#12292b">Docs</text></g><g class="node"><circle cx="395" cy="220" r="36" fill="#fff" stroke="#12292b" stroke-width="3"/><text x="395" y="226" text-anchor="middle" font-size="17" font-weight="600" font-family="Barlow,Arial" fill="#12292b">Code</text></g><g class="node"><circle cx="300" cy="310" r="36" fill="#fff" stroke="#12292b" stroke-width="3"/><text x="300" y="316" text-anchor="middle" font-size="17" font-weight="600" font-family="Barlow,Arial" fill="#12292b">Tools</text></g><g class="node"><circle cx="150" cy="310" r="36" fill="#fff" stroke="#12292b" stroke-width="3"/><text x="150" y="316" text-anchor="middle" font-size="17" font-weight="600" font-family="Barlow,Arial" fill="#12292b">Search</text></g><g class="node"><circle cx="65" cy="220" r="36" fill="#fff" stroke="#12292b" stroke-width="3"/><text x="65" y="226" text-anchor="middle" font-size="17" font-weight="600" font-family="Barlow,Arial" fill="#12292b">Chat</text></g><g class="node"><circle cx="95" cy="105" r="36" fill="#fff" stroke="#12292b" stroke-width="3"/><text x="95" y="111" text-anchor="middle" font-size="17" font-weight="600" font-family="Barlow,Arial" fill="#12292b">Forms</text></g><g class="bot"><path d="M230 138V118" stroke="#12292b" stroke-width="5"/><circle cx="230" cy="114" r="8" fill="#ffc15e"/><rect x="176" y="138" width="108" height="96" rx="26" fill="#ff8a66" stroke="#12292b" stroke-width="4"/><g class="eyes"><circle cx="208" cy="180" r="10" fill="#12292b"/><circle cx="252" cy="180" r="10" fill="#12292b"/></g><path d="M208 208Q230 222 252 208" fill="none" stroke="#12292b" stroke-width="5" stroke-linecap="round"/></g></svg></article></div></section>
 
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 10px;
-  }
-  h1 {
-    font-size: clamp(26px, 4vw, 36px);
-    font-weight: 750;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin: 0 0 14px;
-    text-wrap: balance;
-  }
-  .lede { font-size: 17px; color: var(--muted); max-width: 62ch; margin: 0 0 20px; }
-  .meta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-  .meta-chip {
-    font-family: var(--mono); font-size: 11.5px;
-    padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px;
-    color: var(--muted); background: var(--card);
-  }
+<section class="band pale"><div class="in"><h2>Skills</h2><dl class="skills">
+<dt>AI</dt><dd>Generative AI, Agentic AI, LLMs, RAG, Multi-Agent Systems, Prompt Engineering, NLP, Knowledge Graphs, Vector Databases</dd>
+<dt>Models</dt><dd>Gemini, Claude, GPT-4, Azure OpenAI</dd>
+<dt>Agent tools</dt><dd>Google ADK, A2UI, MCP, LangChain, LangGraph, AutoGen, CrewAI, Microsoft Copilot Studio</dd>
+<dt>Cloud and data</dt><dd>Google Cloud (GCP), Vertex AI, Azure (Functions, App Service, SQL, DevOps), Databricks, Docker, Kubernetes</dd>
+<dt>Code</dt><dd>Python, SQL, REST APIs, Flask, FastAPI, Streamlit, Gradio, Git, Postman, Jupyter, VS Code, Spyder</dd>
+<dt>Business use</dt><dd>Document Automation</dd></dl></div></section>
 
-  section { margin-top: 52px; }
-  h2 {
-    font-size: 21px; font-weight: 700; letter-spacing: -0.01em;
-    margin: 0 0 6px; text-wrap: balance;
-  }
-  .sec-eyebrow {
-    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--muted); margin: 0 0 6px;
-  }
-  .sec-note { color: var(--muted); max-width: 68ch; margin: 0 0 18px; }
-  p { max-width: 70ch; }
+<section class="band"><div class="in two"><div><h2>Awards and certificates</h2><ul>
+<li>"Pursuing Innovation" award at EY GDS, for new ideas in generative AI</li><li>"Exceptional Client Service" recognition at EY GDS, for work on GenAI projects</li><li>Certified in Kubernetes, Elasticsearch and ChatGPT</li><li>Bronze badges in AI Learning and Data Science, and in Agentic AI</li><li>Microsoft 365 and Power Platform Community badge</li></ul></div>
+<div><h2>Education</h2><p><b>B.E. Mechanical Engineering</b><br>M.S. Ramaiah Institute of Technology, Bangalore, 2010 to 2014</p><p><b>Pre-University</b><br>Vishwa Chetana School, Davangere, 2008 to 2010</p><p><b>Languages</b><br>Kannada, English, Hindi</p></div></div></section>
 
-  /* Verdict banner */
-  .verdict {
-    display: flex; gap: 16px; align-items: flex-start;
-    background: var(--accent-soft);
-    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-    border-radius: 12px; padding: 18px 20px; margin-top: 28px;
-  }
-  .verdict-mark {
-    font-family: var(--mono); font-weight: 700; font-size: 13px;
-    color: var(--accent); border: 1.5px solid var(--accent); border-radius: 8px;
-    padding: 3px 10px; white-space: nowrap; margin-top: 2px;
-  }
-  .verdict p { margin: 0; max-width: none; }
-  .verdict strong { color: var(--accent); }
-
-  /* Tables */
-  .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  tr:last-child td { border-bottom: none; }
-  th {
-    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--muted); font-weight: 600;
-    background: color-mix(in srgb, var(--ink) 3%, var(--card));
-  }
-  td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap; }
-  td .bad { color: var(--drop); font-weight: 600; }
-  td .good { color: var(--keep); font-weight: 600; }
-  code, .code {
-    font-family: var(--mono); font-size: 0.88em;
-    background: var(--ink-soft); border-radius: 5px; padding: 1.5px 6px;
-  }
-
-  /* Diagrams */
-  .diagram {
-    border: 1px solid var(--line); border-radius: 12px;
-    background: var(--card); padding: 20px; overflow-x: auto;
-  }
-  .diagram + .diagram { margin-top: 16px; }
-  .dg-title {
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--muted); margin: 0 0 16px;
-    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  }
-  .dg-flow { display: flex; flex-direction: column; gap: 0; min-width: 620px; }
-  .dg-row { display: flex; align-items: stretch; gap: 10px; }
-  .dg-arrow-v {
-    font-family: var(--mono); color: var(--muted); text-align: center;
-    line-height: 1; padding: 6px 0; font-size: 15px;
-  }
-  .node {
-    flex: 1; border: 1.5px solid var(--line); border-radius: 10px;
-    padding: 10px 14px; background: var(--paper); min-width: 0;
-  }
-  .node b { display: block; font-size: 13.5px; letter-spacing: -0.01em; }
-  .node span { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 3px; }
-  .node.keep { border-color: color-mix(in srgb, var(--keep) 55%, transparent); background: var(--keep-soft); }
-  .node.new  { border-color: color-mix(in srgb, var(--accent) 60%, transparent); background: var(--accent-soft); }
-  .node.drop {
-    border-color: color-mix(in srgb, var(--drop) 45%, transparent);
-    background: var(--drop-soft);
-  }
-  .node.drop b { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--drop); }
-  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 14px; font-size: 12.5px; color: var(--muted); }
-  .legend i {
-    display: inline-block; width: 11px; height: 11px; border-radius: 3px;
-    margin-right: 6px; vertical-align: -1px; border: 1.5px solid;
-  }
-  .legend .k i { background: var(--keep-soft); border-color: var(--keep); }
-  .legend .n i { background: var(--accent-soft); border-color: var(--accent); }
-  .legend .d i { background: var(--drop-soft); border-color: var(--drop); }
-
-  /* Cosmos container chips inside target diagram */
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-  .chip {
-    font-family: var(--mono); font-size: 11.5px;
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-    color: var(--accent); background: var(--card);
-    padding: 3px 10px; border-radius: 999px; white-space: nowrap;
-  }
-
-  /* Options cards */
-  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-  .opt {
-    border: 1px solid var(--line); border-radius: 12px; background: var(--card);
-    padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 8px;
-  }
-  .opt.rec { border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: 0 0 0 3px var(--accent-soft); }
-  .opt h3 { margin: 0; font-size: 15.5px; }
-  .opt .badges { display: flex; gap: 6px; flex-wrap: wrap; }
-  .badge {
-    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em;
-    padding: 2.5px 9px; border-radius: 999px; text-transform: uppercase;
-  }
-  .badge.low  { background: var(--keep-soft); color: var(--keep); }
-  .badge.med  { background: var(--risk-soft); color: var(--risk); }
-  .badge.high { background: var(--drop-soft); color: var(--drop); }
-  .badge.pick { background: var(--accent-soft); color: var(--accent); }
-  .opt p { margin: 0; font-size: 13.5px; color: var(--muted); max-width: none; }
-
-  /* Pros / cons */
-  .pc { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-  .pc-col { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 4px 20px 14px; }
-  .pc-col h3 { font-size: 14px; margin: 14px 0 4px; }
-  .pc-col.pros h3 { color: var(--keep); }
-  .pc-col.cons h3 { color: var(--risk); }
-  .pc-col ul { margin: 6px 0 0; padding-left: 20px; }
-  .pc-col li { margin: 8px 0; font-size: 14px; }
-  .pc-col li b { font-weight: 650; }
-  .pc-col li .mit { color: var(--muted); font-size: 13px; }
-
-  /* Steps */
-  .steps { counter-reset: step; display: flex; flex-direction: column; gap: 0; }
-  .step { display: flex; gap: 16px; padding: 13px 4px; border-bottom: 1px solid var(--line); }
-  .step:last-child { border-bottom: none; }
-  .step::before {
-    counter-increment: step; content: counter(step);
-    font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent);
-    border: 1.5px solid color-mix(in srgb, var(--accent) 50%, transparent);
-    border-radius: 8px; width: 30px; height: 30px; flex: 0 0 30px;
-    display: flex; align-items: center; justify-content: center; margin-top: 2px;
-  }
-  .step b { display: block; font-size: 14.5px; }
-  .step span { color: var(--muted); font-size: 13.5px; }
-  .step .est { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-left: auto; white-space: nowrap; padding-top: 4px; }
-
-  .unchanged { display: flex; gap: 8px; flex-wrap: wrap; }
-  .unchanged .chip { border-color: color-mix(in srgb, var(--keep) 45%, transparent); color: var(--keep); }
-
-  footer {
-    margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line);
-    font-size: 13px; color: var(--muted);
-  }
-  footer a { color: var(--accent); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-</style>
-
-<div class="wrap">
-  <header>
-    <p class="eyebrow">Architecture proposal · RFP GraphRAG</p>
-    <h1>Scale to 10,000 documents by adopting the Cosmos DB storage pattern</h1>
-    <p class="lede">
-      Borrow the persistence layer from Microsoft's CosmosAIGraph reference architecture —
-      without taking on its Java / SPARQL graph stack. The pipeline, UI, and LLM layer stay
-      exactly as they are today.
-    </p>
-    <div class="meta-row">
-      <span class="meta-chip">2026-07-09</span>
-      <span class="meta-chip">status: proposal</span>
-      <span class="meta-chip">effort: 3–5 days</span>
-      <span class="meta-chip">risk: low</span>
-    </div>
-    <div class="verdict">
-      <span class="verdict-mark">RECOMMENDED</span>
-      <p>
-        <strong>Option A — storage pattern only.</strong> Move persistence from JSON files to
-        Cosmos DB NoSQL containers with per-document upserts and targeted queries. This removes
-        every identified 10k-doc blocker while touching none of the extraction pipeline, graph
-        algorithms, or UI. Full CosmosAIGraph adoption (Java graph service, SPARQL, OWL ontology)
-        stays open as a later step — the document schema is deliberately shaped to feed its
-        triples-builder if we ever need it.
-      </p>
-    </div>
-  </header>
-
-  <section>
-    <p class="sec-eyebrow">Why now</p>
-    <h2>The file-based store breaks at 10,000 documents</h2>
-    <p class="sec-note">
-      Every figure below is measured from the current code and the 100-document corpus, then
-      projected linearly. These are structural limits, not tuning problems.
-    </p>
-    <div class="tbl-wrap">
-      <table>
-        <thead>
-          <tr><th>Bottleneck</th><th>At 100 docs</th><th>At 10,000 docs</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>entities.json</code> + <code>relationships.json</code> size</td>
-            <td class="num">542 KB</td>
-            <td class="num"><span class="bad">~50–80 MB each</span></td>
-          </tr>
-          <tr>
-            <td>Full-file rewrite after <em>every</em> extracted document</td>
-            <td class="num">fine</td>
-            <td class="num"><span class="bad">O(N²) — 100s of GB written per run</span></td>
-          </tr>
-          <tr>
-            <td>Retriever parses <em>everything</em> on <em>every</em> query</td>
-            <td class="num">~0.1 s</td>
-            <td class="num"><span class="bad">10–30 s per question</span></td>
-          </tr>
-          <tr>
-            <td>Linear chunk scan per query</td>
-            <td class="num">~5k chunks</td>
-            <td class="num"><span class="bad">~500k chunks</span></td>
-          </tr>
-          <tr>
-            <td>Financial table injected whole into the prompt</td>
-            <td class="num">~3K tokens</td>
-            <td class="num"><span class="bad">~300K tokens — exceeds context window</span></td>
-          </tr>
-          <tr>
-            <td>Louvain communities to summarise</td>
-            <td class="num">13–48</td>
-            <td class="num"><span class="bad">500–1,500 → thousands of LLM calls</span></td>
-          </tr>
-          <tr>
-            <td>In-memory job manager</td>
-            <td class="num">fine</td>
-            <td class="num"><span class="bad">lost on restart · breaks at &gt;1 replica</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section>
-    <p class="sec-eyebrow">Architecture</p>
-    <h2>Current vs. target</h2>
-    <p class="sec-note">
-      Only the persistence layer changes. Ingestion, extraction, graph algorithms, and the
-      three-tab UI are untouched — that is the entire risk-containment argument.
-    </p>
-
-    <div class="diagram">
-      <p class="dg-title"><span>Current — file-based</span><span>single replica only</span></p>
-      <div class="dg-flow">
-        <div class="dg-row">
-          <div class="node keep"><b>Azure Blob Storage</b><span>containers · folders · RFP docs</span></div>
-          <div class="node keep"><b>FastAPI + LangGraph pipeline</b><span>extract → entities → graph → summarise</span></div>
-          <div class="node keep"><b>Gemini / Azure OpenAI</b><span>extraction · summaries · query synthesis</span></div>
-        </div>
-        <div class="dg-arrow-v">↓ &nbsp;writes / reads (full-file, every doc, every query)</div>
-        <div class="dg-row">
-          <div class="node drop"><b>entities.json · relationships.json</b><span>rewritten whole after each doc</span></div>
-          <div class="node drop"><b>chunks/*.json · communities/*.md</b><span>scanned linearly per query</span></div>
-          <div class="node drop"><b>in-memory JobManager</b><span>lost on restart</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="diagram">
-      <p class="dg-title"><span>Target — Cosmos DB storage pattern (Option A)</span><span>multi-replica safe</span></p>
-      <div class="dg-flow">
-        <div class="dg-row">
-          <div class="node keep"><b>Azure Blob Storage</b><span>unchanged — containers · folders · SAS links</span></div>
-          <div class="node keep"><b>FastAPI + LangGraph pipeline</b><span>unchanged — same nodes, new storage calls</span></div>
-          <div class="node keep"><b>Gemini / Azure OpenAI</b><span>unchanged</span></div>
-        </div>
-        <div class="dg-arrow-v">↓ &nbsp;per-document upserts · targeted queries (no full loads)</div>
-        <div class="dg-row">
-          <div class="node new">
-            <b>Azure Cosmos DB for NoSQL</b>
-            <span>system of record · serverless or autoscale RU</span>
-            <div class="chips">
-              <span class="chip">entities /type</span>
-              <span class="chip">relationships /source_doc</span>
-              <span class="chip">chunks /doc_id</span>
-              <span class="chip">communities /graph_id</span>
-              <span class="chip">jobs /id</span>
-            </div>
-          </div>
-          <div class="node keep">
-            <b>NetworkX + Louvain (in-process)</b>
-            <span>rebuilt on demand from Cosmos · ~60k nodes fits a 4 GB container</span>
-          </div>
-        </div>
-      </div>
-      <div class="legend">
-        <span class="k"><i></i>unchanged</span>
-        <span class="n"><i></i>new — Cosmos DB</span>
-        <span class="d"><i></i>removed — file store</span>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <p class="sec-eyebrow">Data design</p>
-    <h2>Five containers replace the file tree</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead>
-          <tr><th>Container</th><th>Replaces</th><th>Partition key</th><th>Unlocks</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>entities</code></td>
-            <td>entities.json</td>
-            <td class="num">/type</td>
-            <td>Typed queries — e.g. <code>WHERE c.type='financial_instrument' AND c.attributes.maximum_amount &gt; 2000000</code> properly fixes the budget-table token blowup</td>
-          </tr>
-          <tr>
-            <td><code>relationships</code></td>
-            <td>relationships.json</td>
-            <td class="num">/source_doc</td>
-            <td>Per-document purge for re-extraction becomes a partition delete</td>
-          </tr>
-          <tr>
-            <td><code>chunks</code></td>
-            <td>chunks/*.json</td>
-            <td class="num">/doc_id</td>
-            <td>DiskANN vector index later — hybrid search replaces keyword scoring (step 2, independent)</td>
-          </tr>
-          <tr>
-            <td><code>communities</code></td>
-            <td>community_map.json + communities/*.md</td>
-            <td class="num">/graph_id</td>
-            <td>Summary pointers survive graph rebuilds; ready for theme-partitioned graphs</td>
-          </tr>
-          <tr>
-            <td><code>jobs</code></td>
-            <td>in-memory JobManager</td>
-            <td class="num">/id</td>
-            <td>Jobs survive restarts · resume checkpoints for 10k-doc extraction runs · multi-replica safe</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section>
-    <p class="sec-eyebrow">Options considered</p>
-    <h2>Why not full CosmosAIGraph adoption today</h2>
-    <div class="opts">
-      <div class="opt rec">
-        <div class="badges"><span class="badge pick">recommended</span><span class="badge low">risk: low</span><span class="badge low">3–5 days</span></div>
-        <h3>A · Storage pattern only</h3>
-        <p>Cosmos NoSQL containers, per-doc upserts, targeted queries. Keep NetworkX in-process.
-           Removes every 10k blocker. Pipeline, UI, LLM layer untouched.</p>
-      </div>
-      <div class="opt">
-        <div class="badges"><span class="badge high">risk: high</span><span class="badge high">4–6 weeks</span></div>
-        <h3>B · Full CosmosAIGraph</h3>
-        <p>Their two-service architecture: <b>Java</b> Apache Jena graph service, SPARQL over REST,
-           OWL ontology, NL→SPARQL prompts, OmniRAG routing. No community pipeline, no document
-           extraction — both stay custom on our side regardless.</p>
-      </div>
-      <div class="opt">
-        <div class="badges"><span class="badge med">staged</span><span class="badge low">A now · B optional later</span></div>
-        <h3>C · Staged path</h3>
-        <p>Do A with schemas shaped for CosmosAIGraph's triples-builder (typed entities, explicit
-           relationship docs — we already have exactly that). B needs no second data migration
-           if multi-hop SPARQL is ever justified.</p>
-      </div>
-    </div>
-    <p class="sec-note" style="margin-top:16px">
-      Microsoft's own framing: CosmosAIGraph is <em>"a reference implementation, not a framework."</em>
-      Its demo dataset is structured JSON (PyPI libraries) — it has no unstructured-document
-      extraction and no GraphRAG community concept. Those are the two things our product is.
-    </p>
-  </section>
-
-  <section>
-    <p class="sec-eyebrow">Trade-offs</p>
-    <h2>Option A — pros and cons</h2>
-    <div class="pc">
-      <div class="pc-col pros">
-        <h3>Pros</h3>
-        <ul>
-          <li><b>Kills the O(N²) write problem</b> — upserts per document instead of rewriting a growing file 10,000 times.</li>
-          <li><b>Query latency stays flat</b> — targeted Cosmos queries replace parse-everything-per-question; no more 10–30 s loads.</li>
-          <li><b>Numeric filters move to the database</b> — "budget over 2M" becomes a WHERE clause, not 300K tokens of prompt.</li>
-          <li><b>Jobs survive restarts</b> — checkpoint/resume for long 10k-doc extraction runs; safe beyond one replica.</li>
-          <li><b>Nothing user-visible changes</b> — same three tabs, same pipeline, same models; a storage-layer swap behind an interface we already have (<code>storage.py</code> precedent).</li>
-          <li><b>Future-proof both directions</b> — schema feeds CosmosAIGraph's triples-builder (option B) and carries a <code>graph_id</code> for theme-partitioned graphs.</li>
-          <li><b>Vector search is one step away</b> — DiskANN index on the chunks container upgrades retrieval without another migration.</li>
-        </ul>
-      </div>
-      <div class="pc-col cons">
-        <h3>Cons &amp; mitigations</h3>
-        <ul>
-          <li><b>New Azure dependency + cost.</b> <span class="mit">Serverless tier ≈ single-digit $/month at this scale; autoscale only if query volume grows.</span></li>
-          <li><b>Local development needs Cosmos.</b> <span class="mit">Cosmos DB emulator or a keep-files fallback behind the same storage interface (same pattern as FolderSource vs AzureBlobSource today).</span></li>
-          <li><b>Graph rebuild reads all entities once.</b> <span class="mit">One bulk read per rebuild (seconds), then cached in process — vs every query paying that cost today.</span></li>
-          <li><b>Doesn't add multi-hop SPARQL or intent routing.</b> <span class="mit">Deliberate — that's Option B's scope, unlocked later without re-migration via the staged path.</span></li>
-          <li><b>Community summarisation cost at 500+ communities is unsolved by storage alone.</b> <span class="mit">Pair with theme-partitioned graphs (see migration_strategy.md) — per-theme rebuilds re-summarise only what changed.</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <p class="sec-eyebrow">De-risking</p>
-    <h2>What does not change</h2>
-    <div class="unchanged">
-      <span class="chip">Blob ingestion + folder selection</span>
-      <span class="chip">LLM entity extraction</span>
-      <span class="chip">NetworkX + Louvain</span>
-      <span class="chip">Community summariser</span>
-      <span class="chip">Query planner + retrieval logic</span>
-      <span class="chip">3-tab UI</span>
-      <span class="chip">Gemini / Azure OpenAI switch</span>
-      <span class="chip">Dockerfile + Container Apps deploy</span>
-    </div>
-  </section>
-
-  <section>
-    <p class="sec-eyebrow">Plan</p>
-    <h2>Migration in six steps</h2>
-    <div class="steps">
-      <div class="step"><div><b>Storage interface extraction</b><span>Wrap current file reads/writes behind a GraphStore interface — file backend keeps working throughout.</span></div><span class="est">0.5 d</span></div>
-      <div class="step"><div><b>Cosmos backend + containers</b><span>Provision account (serverless), create five containers, implement CosmosGraphStore with upserts.</span></div><span class="est">1 d</span></div>
-      <div class="step"><div><b>Pipeline write path</b><span>Extraction, graph build, and summariser write per-document/per-community instead of whole files.</span></div><span class="est">1 d</span></div>
-      <div class="step"><div><b>Retriever read path</b><span>Targeted queries: entity search, chunk fetch, community lookup, financial WHERE filters.</span></div><span class="est">1 d</span></div>
-      <div class="step"><div><b>Jobs container</b><span>Persist job state + logs; add resume checkpoint for long extraction runs.</span></div><span class="est">0.5 d</span></div>
-      <div class="step"><div><b>Backfill + verify</b><span>One-off script migrates existing JSON artefacts; run the 100-doc corpus end-to-end against Cosmos.</span></div><span class="est">0.5–1 d</span></div>
-    </div>
-  </section>
-
-  <section>
-    <p class="sec-eyebrow">Stage 2 — after the storage move</p>
-    <h2>Theme-partitioned graphs with a routing layer</h2>
-    <p class="sec-note">
-      Instead of one monolithic 10k-doc graph, build one knowledge graph per theme
-      (1k–5k docs each). The blob layout already encodes the boundaries —
-      <code>Oracle</code>, <code>SAP</code>, <code>Workday</code>, <code>Salesforce</code>,
-      <code>Audit-Private</code>, <code>Audit-Public</code> — so partitioning is natural,
-      not invented. The Cosmos schema above carries a <code>graph_id</code> field for
-      exactly this reason: stage 2 needs no second migration.
-    </p>
-
-    <div class="diagram">
-      <p class="dg-title"><span>Query routing across theme graphs</span><span>fan-out, not single-choice</span></p>
-      <div class="dg-flow">
-        <div class="dg-row">
-          <div class="node keep"><b>User question</b><span>"compare indicative budgets across Oracle and Workday"</span></div>
-        </div>
-        <div class="dg-arrow-v">↓ &nbsp;1 · entity index lookup (deterministic) · 2 · planner + theme contexts · 3 · manual picker fallback</div>
-        <div class="dg-row">
-          <div class="node new"><b>Router</b><span>extends the existing query-planner call · returns target themes + decomposed per-theme sub-questions</span>
-            <div class="chips">
-              <span class="chip">theme-context.md ×N</span>
-              <span class="chip">global entity index</span>
-              <span class="chip">UI theme picker</span>
-            </div>
-          </div>
-        </div>
-        <div class="dg-arrow-v">↓ &nbsp;parallel retrieval per selected graph</div>
-        <div class="dg-row">
-          <div class="node keep"><b>Oracle graph</b><span>~1–5k docs · own communities</span></div>
-          <div class="node keep"><b>Workday graph</b><span>~1–5k docs · own communities</span></div>
-          <div class="node keep"><b>Audit-Private graph</b><span>restricted — never auto-routed</span></div>
-        </div>
-        <div class="dg-arrow-v">↓ &nbsp;≤3 graphs: one merged-context synthesis · wider: map-reduce (mini-answer per graph → merge)</div>
-        <div class="dg-row">
-          <div class="node keep"><b>Single cited answer</b><span>with a pill showing which graph(s) answered — same transparency pattern as "Interpreted as"</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pc" style="margin-top:16px">
-      <div class="pc-col pros">
-        <h3>Why partition by theme</h3>
-        <ul>
-          <li><b>Incremental everything</b> — new docs in one theme rebuild one small graph and re-summarise only its communities. Monolithic rebuilds reshuffle community IDs corpus-wide.</li>
-          <li><b>Scale pressure drops 10×</b> — 5–30k entities per graph keeps NetworkX + Louvain in-process and the visualisation renderable.</li>
-          <li><b>Retrieval precision</b> — budget questions about Oracle never wade through Workday entities; the financial table stays theme-sized.</li>
-          <li><b>Access control falls out free</b> — <code>Audit-Private</code> becomes a restricted graph, not a filtering problem.</li>
-          <li><b>Solves the community-count problem</b> — the one cost issue storage alone doesn't fix (500–1,500 communities to summarise).</li>
-        </ul>
-      </div>
-      <div class="pc-col cons">
-        <h3>Design guardrails</h3>
-        <ul>
-          <li><b>Route to N graphs, never "the one right graph".</b> <span class="mit">Cross-theme comparisons require fan-out with decomposed sub-questions, or they get worse than today.</span></li>
-          <li><b>theme-context.md is a table of contents, not a knowledge store.</b> <span class="mit">Auto-generated after each theme rebuild (from entity histograms + community titles), capped ~400 words, with a preserved human-edited block for routing hints ("Audit-Private — never auto-route"). If the router starts answering from it, answers bypass the graphs and lose citations.</span></li>
-          <li><b>Entity fragmentation needs the global entity index.</b> <span class="mit">"SAP S/4HANA" exists in four graphs; the index (entity → graphs, a few MB) restores name-based lookup and doubles as the router's free deterministic signal.</span></li>
-          <li><b>Contexts must state what's distinctive.</b> <span class="mit">Vague overlapping descriptions make the router select everything — the generation prompt forces "what can ONLY this theme answer?"</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    Full research with sources: <code>migration_strategy.md</code> in the repo ·
-    References: <a href="https://github.com/AzureCosmosDB/CosmosAIGraph" rel="noopener">CosmosAIGraph</a> ·
-    <a href="https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/cosmos-ai-graph" rel="noopener">Microsoft Learn — AI Knowledge Graphs</a>
-    · Prepared with the RFP GraphRAG team, July 2026
-  </footer>
-</div>
+<footer class="band blue"><div class="in"><h2>Let's talk</h2><p>I am looking for roles as a GenAI Engineer, AI Agent Developer or AI Solutions Architect.</p><p><a class="mail" href="mailto:bmshambu134@gmail.com">bmshambu134@gmail.com</a><br><a class="mail" href="tel:+917619529502">+91-7619529502</a></p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+{
+// Balls move between three layouts: 0 agent network, 1 chat, 2 bearing
+const net=[[200,200],[200,60],[325,120],[335,265],[235,350],[95,320],[60,190],[100,90]];
+const chat=[[90,120],[145,120],[200,120],[255,120],[145,270],[200,270],[255,270],[310,270]];
+const links=[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[1,2],[3,4],[5,6]];
+const icons=['Agent','Data','Docs','Code','Tools','Search','Chat','Forms'];
+const draw=(id)=>{const svg=document.getElementById(id);
+ svg.innerHTML='<g class="r" fill="none" stroke="#fff" stroke-width="5"><circle cx="200" cy="200" r="185"/><circle cx="200" cy="200" r="159"/><circle cx="200" cy="200" r="91"/><circle cx="200" cy="200" r="62"/><path stroke-width="2" stroke-dasharray="14 6 3 6" d="M200 2V398M2 200H398"/></g><g class="c" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="M50 70H300V170H110L75 200V170H50Z"/><path d="M100 220H350V320H325V350L290 320H100Z"/></g><g class="l" stroke="#fff" stroke-width="4">'+links.map(()=>'<line/>').join('')+'</g>'+net.map((_,i)=>`<circle class="b" r="${i?30:44}" fill="${i?'#fff':'#ff8a66'}" stroke="#12292b" stroke-width="3"/>`).join('')+'<g class="t">'+icons.map(t=>`<text text-anchor="middle" font-family="Barlow,Arial" font-weight="600" font-size="16" fill="#12292b">${t}</text>`).join('')+'</g>';
+ const q=s=>svg.querySelector(s),B=[...svg.querySelectorAll('.b')],Li=[...svg.querySelectorAll('line')],T=[...svg.querySelectorAll('text')];
+ return({k,a})=>{const m=Math.min(1,k),n=Math.max(0,k-1),mix=(x,y,t)=>x+(y-x)*t;
+  const p=net.map((v,i)=>{const g=a+i*Math.PI/4,ring=[200+125*Math.cos(g),200+125*Math.sin(g)];return[0,1].map(j=>mix(mix(v[j],chat[i][j],m),ring[j],n))});
+  B.forEach((b,i)=>{b.setAttribute('cx',p[i][0]);b.setAttribute('cy',p[i][1]);b.setAttribute('r',mix(mix(i?32:46,16,m),31,n))});
+  T.forEach((t,i)=>{t.setAttribute('x',p[i][0]);t.setAttribute('y',p[i][1]+5)});
+  Li.forEach((l,i)=>{const[s,e]=links[i];l.setAttribute('x1',p[s][0]);l.setAttribute('y1',p[s][1]);l.setAttribute('x2',p[e][0]);l.setAttribute('y2',p[e][1])});
+  q('.l').style.opacity=Math.max(0,1-k*2);q('.t').style.opacity=Math.max(0,1-k*4);q('.c').style.opacity=Math.max(0,1-Math.abs(k-1)*2.2);q('.r').style.opacity=Math.max(0,k*2-3)};
+};
+const s1={k:0,a:0},r1=draw('d1'),cap=document.getElementById('cap');
+r1(s1);
+document.getElementById('print').onclick=()=>print();
+// The track: runs between text and picture, swings wide between chapters
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const J=$('.journey'),base=$('#trail .base'),done=$('#trail .done'),trav=$('#trav');
+let tab=[],len=0;
+const build=()=>{const R=J.getBoundingClientRect(),W=R.width,mob=W<=860,cx=mob?Math.max(W*.05,16)+12:W/2,ends=$$('.ch').map(c=>{const b=c.getBoundingClientRect();return[b.top-R.top,b.bottom-R.top]});
+ let y=mob?40:178,d=`M${cx} ${y}`;
+ ends.forEach(([t,b],i)=>{if(i){const g=t-y,amp=(mob?W*.8:W*.42)*(mob||i%2?1:-1),mid=y+g/2,h=mob?cx+amp:cx+amp;d+=`C${cx} ${y+g*.35} ${h} ${y+g*.1} ${h} ${mid}C${h} ${t-g*.1} ${cx} ${t-g*.35} ${cx} ${t}`}else d+=`L${cx} ${t}`;d+=`L${cx} ${b+10}`;y=b+10});
+ base.setAttribute('d',d);done.setAttribute('d',d);len=done.getTotalLength();tab=[];
+ for(let i=0,hi=-1;i<=900;i++){const p=done.getPointAtLength(len*i/900);hi=Math.max(hi,p.y);tab.push([hi,p.x,p.y,len*i/900])}
+ done.style.strokeDasharray=len};
+build();
+if(window.gsap&&window.ScrollTrigger){
+ gsap.registerPlugin(ScrollTrigger,ScrollToPlugin,SplitText);
+ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
+  const say=t=>()=>{cap.textContent=t};
+  gsap.timeline({repeat:-1,onUpdate:()=>r1(s1),defaults:{ease:'power2.inOut'}})
+   .call(say('2014: machine parts'),[],0).fromTo(s1,{k:2},{k:2,duration:.01},0).fromTo(s1,{a:0},{a:Math.PI*2,duration:5,ease:'sine.inOut'},0)
+   .to(s1,{k:1,duration:1.6},4.2).call(say('2022: chatbots'),[],5).to(s1,{k:0,duration:1.6},7.2).call(say('Now: AI agents'),[],8)
+   .to(s1,{k:2,duration:2},14);
+  SplitText.create('h1',{type:'words,chars',autoSplit:true,onSplit:t=>gsap.from(t.chars,{y:-26,rotation:()=>gsap.utils.random(-8,8),stagger:.03,duration:.9,ease:'bounce.out'})});
+  // Traveller: bearing, then chat bubble, then robot
+  trav.innerHTML='<g class="f"><circle r="30" fill="#12292b" stroke="#fff" stroke-width="4"/>'+Array.from({length:7},(_,i)=>{const a=i/7*6.283;return`<circle cx="${20*Math.cos(a)}" cy="${20*Math.sin(a)}" r="6.5" fill="${i?'#fff':'#ff8a66'}"/>`}).join('')+'<circle r="9" fill="none" stroke="#fff" stroke-width="3"/></g><g class="f"><path d="M-32-28H32V16H2L-12 32V16H-32Z" fill="#fff" stroke="#12292b" stroke-width="4" stroke-linejoin="round"/><circle cx="-16" cy="-6" r="5" fill="#0f3d3e"/><circle cy="-6" r="5" fill="#0f3d3e"/><circle cx="16" cy="-6" r="5" fill="#0f3d3e"/></g><g class="f"><path d="M0-28V-40" stroke="#fff" stroke-width="4"/><circle cy="-42" r="5" fill="#ffc15e"/><rect x="-32" y="-28" width="64" height="56" rx="16" fill="#ff8a66" stroke="#12292b" stroke-width="4"/><circle cx="-12" cy="-4" r="6" fill="#12292b"/><circle cx="12" cy="-4" r="6" fill="#12292b"/><path d="M-12 12Q0 20 12 12" fill="none" stroke="#12292b" stroke-width="4" stroke-linecap="round"/></g>';
+  const F=[...trav.children];gsap.set(F[1],{scale:0});gsap.set(F[2],{scale:0});F.forEach(f=>gsap.set(f,{svgOrigin:'0 0'}));
+  let form=0;const become=n=>{if(n===form)return;form=n;F.forEach((f,i)=>gsap.to(f,{scale:i===n?1:0,duration:.5,ease:i===n?'back.out(2.5)':'power2.in',overwrite:'auto'}))};
+  const pos={y:0},place=()=>{let lo=0,hi=tab.length-1;while(lo<hi){const m=(lo+hi)>>1;tab[m][0]<pos.y?lo=m+1:hi=m}const p=tab[lo],q=tab[Math.max(0,lo-1)],f=lo&&p[0]>q[0]?gsap.utils.clamp(0,1,(pos.y-q[0])/(p[0]-q[0])):1,v=j=>q[j]+(p[j]-q[j])*f,L=v(3);
+   trav.setAttribute('transform',`translate(${v(1)} ${v(2)})${innerWidth<=860?' scale(.62)':''}`);F[0].style.rotate='none';gsap.set(F[0],{rotation:L/30*57.3});done.style.strokeDashoffset=len-L};
+  const aim=()=>gsap.to(pos,{y:innerHeight*.55-J.getBoundingClientRect().top,duration:.5,ease:'power3.out',overwrite:true,onUpdate:place});
+  ScrollTrigger.create({trigger:J,start:'top bottom',end:'bottom top',onUpdate:aim,onRefresh:()=>{build();aim()}});
+  ScrollTrigger.create({trigger:J,start:'top 40%',end:'bottom 30%',onToggle:t=>gsap.to('#hud',{autoAlpha:t.isActive?1:0,duration:.3})});
+  // Each chapter: year counter, colour, traveller form
+  const col=['#0f3d3e','#1b5450','#6b2d3e','#4a2c4f','#0f3d3e'],yr={v:2010},hb=$('#hud b'),hs=$('#hud span');
+  const enter=(c,i)=>{hs.textContent=c.dataset.n;gsap.to(yr,{v:+c.dataset.y,duration:.8,overwrite:true,onUpdate:()=>{hb.textContent=c.dataset.t||Math.round(yr.v)}});gsap.to(J,{backgroundColor:col[i],duration:.8,overwrite:'auto'});become(i<3?0:i-2)};
+  $$('.ch').forEach((c,i)=>{
+   ScrollTrigger.create({trigger:c,start:'top 60%',end:'bottom 45%',onEnter:()=>enter(c,i),onEnterBack:()=>enter(c,i)});
+   const side=i%2?-1:1;
+   gsap.from(c.querySelector('.scene'),{scale:.55,rotation:10*side,y:80,ease:'none',scrollTrigger:{trigger:c,start:'top 95%',end:'top 40%',scrub:.5}});
+   gsap.from(c.querySelector('.yr'),{y:70,scale:1.5,transformOrigin:'0% 100%',ease:'none',scrollTrigger:{trigger:c,start:'top 100%',end:'top 50%',scrub:.5}});
+   gsap.from(c.querySelectorAll('h3,.meta,li,dt,dd'),{y:36,duration:.6,stagger:.06,ease:'back.out(1.6)',scrollTrigger:{trigger:c,start:'top 75%',once:true}});
+  });
+  // Pictures move only while on screen
+  const loop=(id,fn)=>{const t=gsap.timeline({scrollTrigger:{trigger:id,start:'top bottom',end:'bottom top',toggleActions:'play pause resume pause'}});fn(t)};
+  const inf={repeat:-1,ease:'none'};
+  loop('#s0',t=>{[['150 200',360,12],['318 152',-540,12],['337 273',720,12]].forEach(([o,d,n],i)=>t.to($$('.gear')[i],{rotation:d,svgOrigin:o,duration:n,...inf},0))});
+  loop('#s1',t=>{const w=$('.wave'),l=w.getTotalLength();t.to('.spin',{rotation:360,svgOrigin:'230 140',duration:7,...inf},0).fromTo(w,{strokeDasharray:l,strokeDashoffset:l},{strokeDashoffset:0,duration:3,repeat:-1,repeatDelay:1,ease:'none'},0)});
+  loop('#s2',t=>t.to('.hills',{x:440,duration:9,...inf},0).to('.road',{x:80,duration:.9,...inf},0).to($$('.tyre')[0],{rotation:-360,svgOrigin:'168 252',duration:.9,...inf},0).to($$('.tyre')[1],{rotation:-360,svgOrigin:'304 252',duration:.9,...inf},0).to('.carb',{y:-4,duration:.25,repeat:-1,yoyo:true},0).fromTo('.snd path',{opacity:.2},{opacity:1,duration:.4,stagger:{each:.15,repeat:-1,yoyo:true}},0));
+  loop('#s3',t=>t.to('.scan',{y:246,duration:1.8,repeat:-1,yoyo:true,ease:'sine.inOut'},0).from('.msg',{scale:.7,transformOrigin:'0% 100%',duration:.6,stagger:.4,ease:'back.out(2.5)'},0).to('.msg',{y:-7,duration:1.2,stagger:{each:.3,repeat:-1,yoyo:true},ease:'sine.inOut'},2));
+  loop('#s4',t=>t.to('.pulse',{x:(i,e)=>+e.dataset.x,y:(i,e)=>+e.dataset.y,duration:1.4,ease:'power1.inOut',stagger:{each:.2,repeat:-1}},0).to('.bot',{y:-6,duration:1.1,repeat:-1,yoyo:true,ease:'sine.inOut'},0).to('.eyes',{scaleY:.1,transformOrigin:'50% 50%',duration:.1,repeat:-1,yoyo:true,repeatDelay:1.6},1));
+  $('#start').onclick=e=>{e.preventDefault();gsap.to(window,{scrollTo:'#work',duration:1.1,ease:'power2.inOut'})};
+  $$('.skills dd').forEach(d=>gsap.from(d,{y:24,ease:'none',scrollTrigger:{trigger:d,start:'top 100%',end:'top 70%',scrub:.4}}));
+  document.fonts.ready.then(()=>ScrollTrigger.refresh());
+ });
+}
+addEventListener('resize',build);document.fonts.ready.then(build);
+}
+</script></body></html>
